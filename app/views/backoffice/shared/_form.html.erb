@@ -1,0 +1,35 @@
+<%# Reusable form partial for simple admin CRUDs %>
+<% object = local_assigns[:object] %>
+<% object_name = object.class.name.underscore %>
+<% collection_path = send("admin_#{object_name.pluralize}_path") %>
+
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+    <%= object.new_record? ? "Nuevo" : "Editar" %> <%= object.class.model_name.human %>
+  </h1>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+    <%= form_with(model: [:admin, object], class: "space-y-4") do |f| %>
+      <% object.attributes.keys.reject { |k| %w[id created_at updated_at].include?(k) }.each do |attr| %>
+        <% next if attr.end_with?('_id') && !object.respond_to?("#{attr.chomp('_id')}") %>
+        <div>
+          <%= f.label attr, class: "block text-sm font-medium text-gray-700 dark:text-gray-300" %>
+          <% if attr == 'description' %>
+            <%= f.text_area attr, rows: 3, class: "mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+          <% elsif attr == 'animal_type_id' %>
+            <%= f.select attr, AnimalType.order(:name).pluck(:name, :id), { include_blank: true }, class: "mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+          <% elsif attr == 'status' && object.respond_to?(:aasm) %>
+            <%= f.select attr, object.class.aasm.states.map { |s| [s.name.to_s.humanize, s.name] }, {}, class: "mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+          <% elsif attr == 'super_admin' %>
+            <%= f.check_box attr, class: "h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500" %>
+          <% else %>
+            <%= f.text_field attr, class: "mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+          <% end %>
+        </div>
+      <% end %>
+      <div class="flex justify-end gap-3 pt-4">
+        <%= link_to "Cancelar", collection_path, class: "px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg" %>
+        <%= f.submit "Guardar", class: "px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" %>
+      </div>
+    <% end %>
+  </div>
+</div>

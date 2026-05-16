@@ -1,0 +1,61 @@
+<aside class="bg-gray-800 dark:bg-gray-950 text-white w-64 flex-shrink-0 hidden md:flex flex-col transition-all duration-200">
+  <div class="p-4 border-b border-gray-700">
+    <span class="text-xl font-bold">Admin Panel</span>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto py-4">
+    <ul class="space-y-1 px-2">
+      <li>
+        <%= link_to admin_dashboard_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{current_page?(admin_dashboard_path) ? 'bg-gray-700' : ''}" do %>
+          Dashboard
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_admins_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'admins' ? 'bg-gray-700' : ''}" do %>
+          Administradores
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_users_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'users' ? 'bg-gray-700' : ''}" do %>
+          Usuarios
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_residences_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'residences' ? 'bg-gray-700' : ''}" do %>
+          Residencias
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_animal_types_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'animal_types' ? 'bg-gray-700' : ''}" do %>
+          Tipos de Animal
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_breeds_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'breeds' ? 'bg-gray-700' : ''}" do %>
+          Razas
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_vaccines_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'vaccines' ? 'bg-gray-700' : ''}" do %>
+          Vacunas
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_pets_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'pets' ? 'bg-gray-700' : ''}" do %>
+          Mascotas
+        <% end %>
+      </li>
+      <li>
+        <%= link_to admin_pet_vaccines_path, class: "block px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors #{controller_name == 'pet_vaccines' ? 'bg-gray-700' : ''}" do %>
+          Registro de Vacunas
+        <% end %>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="p-4 border-t border-gray-700">
+    <%= button_to destroy_admin_session_path, method: :delete, class: "w-full text-left px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors text-red-400" do %>
+      Cerrar Sesión
+    <% end %>
+  </div>
+</aside>

@@ -1,0 +1,44 @@
+# Kamal deployment configuration
+# Docs: https://kamal-deploy.org
+
+service: mis_mascotas
+
+image: mis_mascotas
+
+servers:
+  web:
+    - 192.168.1.100
+
+proxy:
+  ssl: true
+  host: mismascotas.example.com
+
+registry:
+  server: registry.example.com
+  username: kamal
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - RAILS_MASTER_KEY
+    - POSTGRES_PASSWORD
+    - REDIS_URL
+
+accessories:
+  postgres:
+    image: postgres:16
+    host: 192.168.1.100
+    port: 5432
+    env:
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    host: 192.168.1.100
+    port: 6379
+    directories:
+      - data:/data

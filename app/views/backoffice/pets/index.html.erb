@@ -1,0 +1,34 @@
+<div class="max-w-7xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Mascotas</h1>
+  </div>
+  <div class="mb-4">
+    <%= form_with url: admin_pets_path, method: :get, class: "flex gap-2" do |f| %>
+      <%= f.text_field :q, value: params[:q], placeholder: "Buscar...", class: "rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+      <%= f.submit "Buscar", class: "px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" %>
+    <% end %>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+        <thead class="bg-gray-50 dark:bg-gray-700"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Nombre</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Dueño</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Tipo</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Estado</th><th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Acciones</th></tr></thead>
+        <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+          <% @pets.each do |pet| %>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white"><%= pet.name %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400"><%= pet.user.full_name %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400"><%= pet.animal_type.name %></td>
+              <td class="px-6 py-4 whitespace-nowrap"><%= aasm_state_badge(pet.status) %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <%= link_to "Ver", admin_pet_path(pet), class: "text-primary-600 hover:text-primary-500" %>
+                <%= link_to "Editar", edit_admin_pet_path(pet), class: "text-indigo-600 hover:text-indigo-500 ml-3" %>
+                <%= button_to "Eliminar", admin_pet_path(pet), method: :delete, class: "text-red-600 hover:text-red-500 ml-3 bg-transparent border-none cursor-pointer", form: { data: { turbo_confirm: "¿Estás seguro?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700"><%== custom_pagination(@pagy) if @pagy.pages > 1 %></div>
+  </div>
+</div>

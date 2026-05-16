@@ -1,0 +1,11 @@
+<div class="max-w-7xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= @pet.name %></h1>
+    <%= link_to "Volver", admin_pets_path, class: "px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg" %>
+  </div>
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Dueño: <%= @pet.user.full_name %></p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Tipo: <%= @pet.animal_type.name %> • Raza: <%= @pet.breed.name %></p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Estado: <%= aasm_state_badge(@pet.status) %></p>
+  </div>
+</div>

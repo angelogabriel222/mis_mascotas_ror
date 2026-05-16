@@ -1,0 +1,96 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white"><%= @pet.name %></h1>
+    <div class="flex gap-2">
+      <%= link_to "Editar", edit_users_pet_path(@pet), class: "px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700" %>
+      <%= link_to "Volver", users_pets_path, class: "px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Información General</h2>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Tipo</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.animal_type.name %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Raza</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.breed.name %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Fecha de Nacimiento</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= l @pet.birth_date, format: :long %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Edad</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.age %> años</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Peso</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.weight %> kg</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Color</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.color %></dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Descripción</dt>
+            <dd class="mt-1 text-sm text-gray-900 dark:text-white"><%= @pet.description %></dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Estado</dt>
+            <dd class="mt-1"><%= aasm_state_badge(@pet.status) %></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Vacunas</h2>
+        <% if @pet_vaccines.any? %>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+              <thead class="bg-gray-50 dark:bg-gray-700">
+                <tr>
+                  <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Vacuna</th>
+                  <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Fecha</th>
+                  <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Próxima</th>
+                  <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                <% @pet_vaccines.each do |pv| %>
+                  <tr>
+                    <td class="px-4 py-2 text-sm text-gray-900 dark:text-white"><%= pv.vaccine.name %></td>
+                    <td class="px-4 py-2 text-sm text-gray-500 dark:text-gray-400"><%= l pv.administered_date if pv.administered_date %></td>
+                    <td class="px-4 py-2 text-sm text-gray-500 dark:text-gray-400"><%= l pv.next_dose_date if pv.next_dose_date %></td>
+                    <td class="px-4 py-2"><%= aasm_state_badge(pv.status) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-gray-500 dark:text-gray-400">No hay vacunas registradas.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Galería</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <% @pet_photos.each do |photo| %>
+            <div class="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+              <% if photo.image.attached? %>
+                <%= image_tag photo.image.variant(resize_to_fill: [300, 300]), class: "w-full h-full object-cover" %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

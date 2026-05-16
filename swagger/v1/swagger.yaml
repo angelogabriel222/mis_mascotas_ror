@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Mis Mascotas API
+  version: v1
+  description: API para la aplicación Mis Mascotas
+paths:
+  /api/v1/pets:
+    get:
+      summary: Lista de mascotas del usuario
+      tags:
+        - Pets
+      responses:
+        '200':
+          description: Mascotas encontradas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+  /api/v1/pets/{id}:
+    get:
+      summary: Detalle de una mascota
+      tags:
+        - Pets
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Mascota encontrada
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/v1/vaccines:
+    get:
+      summary: Lista de vacunas
+      tags:
+        - Vaccines
+      responses:
+        '200':
+          description: Vacunas encontradas
+          content:
+            application/json:
+              schema:
+                type: object
