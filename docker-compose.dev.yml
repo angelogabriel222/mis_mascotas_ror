@@ -8,7 +8,7 @@ services:
       - .:/rails
       - bundle:/usr/local/bundle
     ports:
-      - "3000:3000"
+      - "3020:3000"
     environment:
       - RAILS_ENV=development
       - DB_HOST=postgres
@@ -19,6 +19,20 @@ services:
     depends_on:
       - postgres
       - redis
+
+  css:
+    build: .
+    command: bash -c "bundle exec rails tailwindcss:watch"
+    volumes:
+      - .:/rails
+      - bundle:/usr/local/bundle
+    environment:
+      - RAILS_ENV=development
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - REDIS_URL=redis://redis:6379/0
 
   postgres:
     image: postgres:16
